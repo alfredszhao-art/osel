@@ -8,6 +8,9 @@ Versioning: see [policies/release.md](policies/release.md).
 ### Added
 - `osel compare BASELINE CURRENT --html FILE` also writes a self-contained HTML report (no JavaScript, no network requests) that can be read without osel. Model outputs and error messages are left out unless `--html-include-outputs` is given; `--html-max-examples N` caps the changed examples listed. New docs page **Share a comparison as HTML**.
 
+### Docs
+- The README, **Example projects** and five guides link to ten demo repositories you can copy.
+
 ## [0.1.0a8] — 2026-12-24
 
 ### Added
