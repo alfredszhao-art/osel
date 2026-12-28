@@ -45,6 +45,8 @@ class MetricComparison:
     scored_sets_differ: bool = False
     paired_baseline_mean: float | None = None
     paired_current_mean: float | None = None
+    # Cohen's d_z over the examples scored in both runs; positive = current scored higher.
+    effect_size: float | None = None
 
     def degradation(self) -> float:
         """How much worse current is than baseline (positive = worse)."""
@@ -87,6 +89,23 @@ def compatibility_issues(baseline: RunRecord, current: RunRecord) -> list[str]:
     if not set(baseline.metrics) & set(current.metrics):
         issues.append("runs share no metrics")
     return issues
+
+
+def _cohens_dz(baseline: list[float], current: list[float]) -> float | None:
+    """Cohen's d_z: mean(current - baseline) / sample standard deviation (n - 1) of the differences.
+
+    None with fewer than two pairs, or when the differences do not vary beyond rounding error.
+    """
+    if len(baseline) != len(current) or len(baseline) < 2:
+        return None
+    diffs = [c - b for b, c in zip(baseline, current, strict=True)]
+    mean_diff = math.fsum(diffs) / len(diffs)
+    # hypot does not overflow when squaring large scores would.
+    sd = math.hypot(*(d - mean_diff for d in diffs)) / math.sqrt(len(diffs) - 1)
+    scale = max(1.0, *(abs(v) for v in (*baseline, *current)))
+    if sd <= EPS * scale:
+        return None
+    return mean_diff / sd
 
 
 def _direction(delta: float | None, higher_is_better: bool) -> str:
@@ -263,6 +282,7 @@ def compare_runs(
                     math.fsum(c - b for b, c in zip(b_vals, c_vals, strict=True)) / len(ids) if ids else None
                 )
                 mc.direction = _direction(mc.delta, hib)
+            mc.effect_size = _cohens_dz(b_vals, c_vals)
             binary = stats.is_binary(b_vals) and stats.is_binary(c_vals)
             if paired_method == "auto" and binary:
                 exact = stats.paired_binary(b_vals, c_vals, confidence=conf)

@@ -175,6 +175,9 @@ def render_comparison(cmp: Comparison) -> str:
                 f"(scored {mc.baseline_n} -> {mc.current_n}; means use scored examples only)"
             )
     for mc in cmp.metrics:
+        if mc.effect_size is not None:
+            lines.append(f"  {mc.metric}: effect size d_z = {mc.effect_size:+.3f}")
+    for mc in cmp.metrics:
         if mc.paired_method == "exact-binary" and mc.mcnemar_p is not None:
             # b counts 1 -> 0 and c counts 0 -> 1; which of them is worse depends on the metric.
             worse, better = mc.discordant_b, mc.discordant_c

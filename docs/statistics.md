@@ -91,6 +91,15 @@ Assumptions: examples are independent, with no clustered items and one predictio
 
 The default is still `bootstrap`, so existing verdicts do not change. When a metric is pass/fail and the bootstrap is in use, `osel compare` adds a warning suggesting `--paired-method auto`. A future release may make `auto` the default. That change will be announced in the changelog first.
 
+## Standardized effect size (`effect_size`)
+
+For compatible runs, `osel compare` computes Cohen's `d_z`: the mean paired difference divided by the sample standard deviation (n − 1) of those differences. It uses only the examples scored in both runs, like `delta` and the interval. It is `effect_size` in `--json` a line below the table in text output, and a sentence in the HTML report.
+
+- **Sign:** the difference is current − baseline, as for `delta`. For a lower-is-better metric, a positive `d_z` is therefore a degradation.
+- **No value:** with fewer than two paired examples, or when every difference is the same (standard deviation 0), `effect_size` is `null` (`None`) and the line is omitted. That does not mean there is no effect.
+- **No uncertainty:** `d_z` is a point estimate. A large value from a few examples can still be noise, so read it next to the paired interval.
+- **Pass/fail metrics:** for 0/1 scores `d_z` contains nothing beyond the number of examples and how many changed each way. Labels such as "small" or "medium" are not a guide there. Report the change in pass rate, its interval and the flips instead.
+
 ## Checking multiple metrics
 
 Run `osel check --baseline B --current C --require-ci --paired-method auto --p-adjust holm`
