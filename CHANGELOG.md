@@ -6,6 +6,7 @@ Versioning: see [policies/release.md](policies/release.md).
 ## [Unreleased]
 
 ### Added
+- The leaderboard audit includes a MathArena converter and [separate AIME 2025 results](research/leaderboard-audit/results-matharena/README.md) for models with complete first attempts (#114).
 - `osel compare BASELINE CURRENT --html FILE` also writes a self-contained HTML report (no JavaScript, no network requests) that can be read without osel. Model outputs and error messages are left out unless `--html-include-outputs` is given; `--html-max-examples N` caps the changed examples listed. New docs page **Share a comparison as HTML**.
 
 ### Fixed
