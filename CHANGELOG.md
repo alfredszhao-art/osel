@@ -11,6 +11,9 @@ Versioning: see [policies/release.md](policies/release.md).
 - `osel compare` prints Cohen's `d_z` (mean of current − baseline over its standard deviation), and `--json` has it as `effect_size`. It is `null`, with no text line, when fewer than two examples are paired (n < 2) or every paired difference is the same (#76, by @chenxiaokeng666-prog).
 - `osel compare` and `osel check` with `--paired-method auto` warn when some questions changed, but too few for the exact McNemar p-value to be below 1 − confidence: 1 to 5 changes at 95% confidence (#84, by @chenxiaokeng666-prog).
 
+### Changed
+- For pass/fail (0/1) metrics, the text run summary (`osel run show`, `osel eval run`, `osel report --format text`, `osel import scores` and the other imports) shows a Wilson score interval, to 3 decimals, *instead of* the bootstrap interval. `osel report --format markdown`, `--json` output and saved run files keep the bootstrap interval, and `--format csv` is unchanged (#75, by @chenxiaokeng666-prog).
+
 ### Fixed
 - `osel run list` escapes control characters, such as a newline or ESC, in a stored run's name and date instead of printing them as they are (#160).
 
