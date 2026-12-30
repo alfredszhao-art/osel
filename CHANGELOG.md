@@ -18,6 +18,7 @@ Versioning: see [policies/release.md](policies/release.md).
 - `osel run list` escapes control characters, such as a newline or ESC, in a stored run's name and date instead of printing them as they are (#160).
 
 ### Docs
+- The McNemar test calculator can copy a link that reopens a result, and a short Markdown summary.
 - Page titles and descriptions say what each page answers, and the McNemar test calculator is linked from the home page and two guides.
 - The website has an `llms.txt`, a short map of the documentation for AI assistants.
 - New guides: **Bootstrap on a small eval** (when the interval is too narrow, and what to use instead) and **Flaky evals** (why CI fails when nothing changed).
