@@ -6,6 +6,7 @@ Versioning: see [policies/release.md](policies/release.md).
 ## [Unreleased]
 
 ### Added
+- The [MathArena audit](research/leaderboard-audit/results-matharena/README.md#aime-2026) now covers AIME 2026 and compares all 30 questions with the 24 shared by every model (#118).
 - The leaderboard audit includes a MathArena converter and [separate AIME 2025 results](research/leaderboard-audit/results-matharena/README.md) for models with complete first attempts (#114).
 - `osel compare BASELINE CURRENT --html FILE` also writes a self-contained HTML report (no JavaScript, no network requests) that can be read without osel. Model outputs and error messages are left out unless `--html-include-outputs` is given; `--html-max-examples N` caps the changed examples listed. New docs page **Share a comparison as HTML**.
 - `osel compare BASELINE CURRENT --format markdown` prints the comparison as a Markdown table for a pull request comment, with the same result labels, notes and warnings as the text output (#85, by @chenxiaokeng666-prog).
