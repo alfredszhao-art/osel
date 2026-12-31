@@ -25,10 +25,13 @@ complete models fixed shows why the choice of questions matters:
 | 24 questions also answered by Qwen3.5-4B | 28/31 | 0/30 | 0/30 |
 | All 30 questions (CSV tables) | 4/31 | 0/30 | 1/30 |
 
-The only model separated from the leader is Qwen3-4B-2507-Think. The leader wins 6–0 on
-their discordant questions (two-sided McNemar p = 0.03125). On the shared questions the
-same pair splits 3–0 (p = 0.25). The audit tests each pair separately without adjusting for
-multiple comparisons. The data do not establish why the six questions are missing.
+Four models tied at 30/30. The audit sorts ties by name, so Claude-Opus-4.8 (max) appears
+first in the CSV and serves as the reference model.
+
+Only Qwen3-4B-2507-Think separates from that reference. Claude wins 6–0 on their discordant
+questions (two-sided McNemar p = 0.03125). On the shared questions the same pair splits 3–0
+(p = 0.25). The audit tests each pair separately without adjusting for multiple comparisons.
+The data do not establish why the six questions are missing.
 
 [Summary](summary.csv) · [Adjacent pairs](adjacent_pairs.csv) · [Comparisons with the top model](tied_with_top.csv)
 
@@ -57,8 +60,14 @@ For the 24-question check, take the `problem_idx` values with `idx_answer == 0` 
 In a separate directory, filter the converted AIME 2026 JSONL to those IDs (prefixed with
 `aime_2026/`) and rerun both scripts there. Keep the same 31 models. Both analyses use
 MathArena's published `correct` flags and pair by question ID. Some IDs have more than one
-recorded prompt version (see [MathArena #50](https://github.com/eth-sri/matharena/issues/50)).
-For the one separated pair, the first-attempt `user_message` fields match on all 30 questions.
+recorded prompt version. For the one separated pair, the first-attempt `user_message` fields
+match on all 30 questions.
+
+[MathArena #50](https://github.com/eth-sri/matharena/issues/50) reports two prompt versions
+for AIME 2026 question 10 and asks why 165 counts as correct when `gold_answer` is 156.
+[MathArena accepted both answers](https://github.com/eth-sri/matharena/issues/31#issuecomment-4669597037)
+because of a typo in the original wording. In the pinned revision, all 12 rows marked correct
+for 165 are later attempts, so neither analysis includes them.
 
 ## Data
 
